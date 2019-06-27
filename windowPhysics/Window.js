@@ -2,12 +2,20 @@ class Window {
   constructor(x, y) {
     this.pos = new Vector(x, y);
     this.vel = Vector.random2D().mult(10);
+    this.acc = new Vector(0, 0);
 
     this.win = window.window.open("", Math.random(), "resizable=1, menubar=yes");
     this.win.moveTo(this.pos.x, this.pos.y);
-
+    this.win.focus()
     this.width = this.win.outerWidth;
     this.height = this.win.outerHeight;
+
+    this.win.addEventListener('keydown', function (e) {
+      keys[e.key] = true;
+    })
+    this.win.addEventListener('keyup', function (e) {
+      keys[e.key] = false;
+    })
 
   }
 
@@ -36,16 +44,21 @@ class Window {
     if (this.pos.x + this.width >= window.screen.availWidth || this.pos.x <= 0) {
       this.vel.x *= -1;
     }
-    if (this.pos.y + this.height >= window.screen.availHeight || this.pos.y <= 0) {
+    if (this.pos.y + this.height >= window.screen.availHeight || this.pos.y <= -5) {
       this.vel.y *= -1;
+    } else {
+      this.vel.add(gravity);
     }
 
-    this.vel.add(gravity);
+    this.vel.add(this.acc);
     this.vel.mult(0.99);
+
     this.pos.add(this.vel);
 
     this.win.moveTo(this.pos.x, this.pos.y);
 
-    console.log(this.pos.x, this.pos.y, this.width, this.height);
+    // console.log(this.pos.x, this.pos.y, this.width, this.height);
+
+    this.acc.mult(0)
   }
 }
